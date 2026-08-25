@@ -928,19 +928,21 @@ footer p {
   nav {
     padding-inline: 16px;
   }
-  .brand > span:not(.site-version) {
-    display: none;
-  }
   .language-switcher a {
     min-width: 25px;
     padding-inline: 4px;
   }
 }
-@media (max-width: 360px) {
+@media (max-width: 410px) {
+  .brand .site-version {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
   nav {
     padding-inline: 12px;
   }
-  .brand .site-version {
+  .brand > span:not(.site-version) {
     display: none;
   }
   .language-switcher a {
