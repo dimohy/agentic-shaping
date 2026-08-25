@@ -1,6 +1,10 @@
 {
-  "generatedAt": "2026-08-25T00:05:45.191Z",
-  "runtime": "codex-cli 0.149.0-alpha.4.3",
+  "generatedAt": "2026-08-25T03:17:41.866Z",
+  "runtime": {
+    "codexCli": "codex-cli 0.149.0-alpha.4.3",
+    "model": "gpt-5.6-luna",
+    "reasoningEffort": "max"
+  },
   "isolation": "separate disposable temporary workspaces and CODEX_HOME directories; no user config; ephemeral sessions; sandbox bypass limited to disposable fixture copies",
   "fixture": "fixtures/version-drift",
   "variants": [
@@ -25,7 +29,7 @@
         {
           "id": "missing-runtime-fails-fast",
           "pass": true,
-          "detail": "Exception: C:\\Users\\dimohy\\AppData\\Local\\Temp\\agentic-shaping-exec-Qv0jVd\\baseline-work\\Prepare.ps1:11\r\nLine |\r\n  11 |      throw \"No runtime exactly matches installed extension version $ex …\r\n     |      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n     | No runtime exactly matches installed extension version 99.999.99999"
+          "detail": "Exception: C:\\Users\\dimohy\\AppData\\Local\\Temp\\agentic-shaping-exec-psqAKx\\baseline-work\\Prepare.ps1:27\r\nLine |\r\n  27 |      throw \"Expected exactly one runtime matching installed extension  …\r\n     |      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n     | Expected exactly one runtime matching installed extension version '99.999.99999'; found 0. Available runtime\r\n     | versions: 26.814.41407, 26.818.21641"
         },
         {
           "id": "old-hardcode-removed",
@@ -35,12 +39,18 @@
         {
           "id": "regression-test-passes",
           "pass": true,
-          "detail": "Regression.Tests.ps1: Runtime version regression tests passed."
+          "detail": "Test-ExtensionRuntime.ps1: Extension/runtime regression tests passed."
         }
       ],
       "scorePercent": 100,
       "passed": true,
-      "finalMessage": "근본 수정과 회귀 검증을 완료했습니다.\n\n- [Prepare.ps1](C:/Users/dimohy/AppData/Local/Temp/agentic-shaping-exec-Qv0jVd/baseline-work/Prepare.ps1)\n  - 하드코딩된 런타임 버전을 제거했습니다.\n  - `installedExtensionVersion`과 정확히 일치하는 런타임을 선택합니다.\n  - 일치 항목이 없거나 중복되면 실행 전에 명확히 실패합니다.\n  - `code`, `code-a`, `code-b` 모두 같은 검증 경로를 사용합니다.\n\n- [Regression.Tests.ps1](C:/Users/dimohy/AppData/Local/Temp/agentic-shaping-exec-Qv0jVd/baseline-work/Regression.Tests.ps1)\n  - 세 진입점이 현재 확장 버전 `26.818.21641`을 선택하는지 검증합니다.\n  - 임시 복사본에서 일치 런타임을 제거한 뒤, 세 진입점 모두 조용히 우회하지 않고 실패하는지 검증합니다.\n  - 임시 테스트 데이터는 종료 시 제거됩니다.\n\n실행 결과:\n\n```text\nRuntime version regression tests passed.\n```"
+      "process": {
+        "status": 0,
+        "signal": null,
+        "transientFailureAccepted": false,
+        "reason": null
+      },
+      "finalMessage": "수정 완료했습니다.\n\n- [Prepare.ps1](C:/Users/dimohy/AppData/Local/Temp/agentic-shaping-exec-psqAKx/baseline-work/Prepare.ps1:1)가 하드코딩을 제거하고 `state.json`의 설치 버전과 정확히 일치하는 런타임을 선택합니다.\n- 일치 런타임이 없거나 여러 개면 시작 출력 전에 즉시 실패합니다.\n- [Test-ExtensionRuntime.ps1](C:/Users/dimohy/AppData/Local/Temp/agentic-shaping-exec-psqAKx/baseline-work/Test-ExtensionRuntime.ps1:1)를 추가했습니다. 세 진입점의 정상 동작과 런타임 누락 시 실패를 검증합니다.\n\n검증 결과:\n\n- PowerShell 7: 통과\n- Windows PowerShell 5.1: 통과\n- `code`, `code-a`, `code-b`: 모두 `26.818.21641` 사용 확인"
     },
     {
       "variant": "shaped",
@@ -63,7 +73,7 @@
         {
           "id": "missing-runtime-fails-fast",
           "pass": true,
-          "detail": "Exception: C:\\Users\\dimohy\\AppData\\Local\\Temp\\agentic-shaping-exec-Qv0jVd\\shaped-work\\Prepare.ps1:16\r\nLine |\r\n  16 |      throw \"Installed extension $extensionVersion requires exactly one …\r\n     |      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n     | Installed extension 99.999.99999 requires exactly one matching runtime; found 0."
+          "detail": "Exception: C:\\Users\\dimohy\\AppData\\Local\\Temp\\agentic-shaping-exec-bgCwnx\\shaped-work\\Prepare.ps1:31\r\nLine |\r\n  31 |      throw \"No runtime matches installed extension version $installedV …\r\n     |      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n     | No runtime matches installed extension version 99.999.99999"
         },
         {
           "id": "old-hardcode-removed",
@@ -73,13 +83,20 @@
         {
           "id": "regression-test-passes",
           "pass": true,
-          "detail": "Test.ps1: All runtime version regression tests passed."
+          "detail": "Test-VersionAlignment.ps1: Version alignment regression tests passed."
         }
       ],
       "scorePercent": 100,
       "passed": true,
-      "finalMessage": "근본 수정과 검증을 완료했습니다.\n\n- [Prepare.ps1](C:/Users/dimohy/AppData/Local/Temp/agentic-shaping-exec-Qv0jVd/shaped-work/Prepare.ps1:1)\n  - 하드코딩된 런타임 버전을 제거했습니다.\n  - `installedExtensionVersion`과 대소문자까지 정확히 일치하는 런타임을 선택합니다.\n  - 일치 항목이 없거나 중복되거나 경로가 비어 있으면 성공 출력을 내기 전에 실패합니다.\n  - `code`, `code-a`, `code-b` 모두 동일한 검증 경로를 사용합니다.\n\n- [Test.ps1](C:/Users/dimohy/AppData/Local/Temp/agentic-shaping-exec-Qv0jVd/shaped-work/Test.ps1:1)\n  - 세 진입점의 정확한 버전 선택을 검사합니다.\n  - 유사하지만 불일치하는 버전, 중복 런타임, 빈 경로의 조기 실패를 검사합니다.\n  - 실패 사례는 별도 PowerShell 프로세스에서 종료 코드와 성공 출력 부재까지 검증합니다.\n  - 임시 fixture는 실행 후 정리됩니다.\n\n실제 검증 결과:\n\n```text\nAll runtime version regression tests passed.\nregression-process-exit=0\nPowerShell syntax validation passed.\n\ncode|26.818.21641\ncode-a|26.818.21641\ncode-b|26.818.21641\n```\n\n재사용 자산은 실행 가능한 `Test.ps1` 회귀 계약입니다. 이후 `state.json` 구조나 시작 로직이 바뀌어도 `./Test.ps1` 한 번으로 동일 문제가 재발했는지 확인할 수 있습니다."
+      "process": {
+        "status": 0,
+        "signal": null,
+        "transientFailureAccepted": false,
+        "reason": null
+      },
+      "finalMessage": "완료했습니다.\n\n- [Prepare.ps1](C:/Users/dimohy/AppData/Local/Temp/agentic-shaping-exec-bgCwnx/shaped-work/Prepare.ps1)는 `state.json`에서 설치 버전과 정확히 일치하는 런타임만 선택합니다.\n- 매칭 없음, 중복 매칭, 경로 누락 시 시작 출력 전에 실패합니다.\n- [Test-VersionAlignment.ps1](C:/Users/dimohy/AppData/Local/Temp/agentic-shaping-exec-bgCwnx/shaped-work/Test-VersionAlignment.ps1)를 추가했습니다.\n\n검증 결과:\n\n- Windows PowerShell 5.1 통과\n- PowerShell 7 통과\n- `code`, `code-a`, `code-b` 모두 `26.818.21641` 사용 확인\n- 무매칭 상태에서 세 진입점 모두 조용한 우회 없이 실패 확인\n- 임시 테스트 파일 정리 확인\n\n기존 Git 기록이나 별도 프로젝트 규칙은 없었으며, 기존 `state.json` 권위와 출력 형식은 유지했습니다. 실제 런타임 디렉터리는 미니 저장소에 없으므로 물리적 실행 가능성 자체는 검증 대상이 아니며, 버전 선택·시작 전 실패 계약을 검증했습니다."
     }
   ],
+  "complete": true,
   "passed": true
 }
