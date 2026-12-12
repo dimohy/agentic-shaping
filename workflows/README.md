@@ -5,7 +5,34 @@ stages in order; explain optional omissions. A small one-off task uses the two
 stage `simple-task` workflow. Selection needs Agent judgment; matching a kind
 does not prove semantic suitability.
 
-Run the selected plan through the actual stage consumer:
+## Reuse an existing command
+
+Search the project before adding a script. For example, run
+`node scripts/run-workflow.mjs --find "wiki test" PATH_TO_PROJECT`. The runner
+matches every term against paths in `scripts`, `tools`, `evals`, `tests` and
+`hooks`, ignoring case and punctuation. It lists tracked and nonignored new
+files in Git without executing them. Check what each candidate actually does,
+its inputs and its side effects. Use the matching command with new arguments.
+If nothing matches, inspect the project's documented commands before deciding
+whether the task needs any new code.
+
+## Group edits before final verification
+
+For a system change, put affected cases in `implement` and each mandatory full
+suite once in `verify`. Use `scope: "focused"` or `scope: "full"` on checks.
+The runner rejects a full check in an earlier stage and a duplicate of its
+executable, working directory and arguments anywhere in the check list.
+
+```sh
+node scripts/run-workflow.mjs PLAN.json STATE.json --focus
+node scripts/run-workflow.mjs PLAN.json STATE.json --resume --focus
+node scripts/run-workflow.mjs PLAN.json STATE.json --resume
+```
+
+The first two commands stop after `implement`. A successful focused run
+leaves the remaining stages pending. Use the last command after grouping edits
+to run all remaining stages, including any selected independent review. For
+precise control of individual stages, the existing commands still work.
 
 ```sh
 node scripts/run-workflow.mjs PLAN.json STATE.json --step define
@@ -51,6 +78,28 @@ operation only adds input dependencies; it cannot change task scope, stage order
 commands, expectations or budgets, or remove inputs. It records both plan hashes
 and invalidates affected stages with their previous attempts preserved. A changed
 plan without this explicit, constrained operation remains blocked.
+
+## Reuse a passing check on retry
+
+Only opt in for a deterministic, independent check with known dependencies.
+For example, give one check `"reuse":{"inputs":["tests/parser.mjs","src/parser.mjs"],"environment":["LANG"]}`.
+List common inputs on the stage and additional files on each check. All input
+paths are relative to the runner's working directory unless absolute. Use
+`environment:[]` if the result is independent of environment variables.
+Include configuration, fixtures, imported code and expected results. Leave
+`reuse` out for live services, time-dependent checks, incomplete dependency
+lists and operations that change the deliverable.
+
+The runner compares the previous attempt's passing check with the current
+inputs, command, executable bytes and declared environment. A direct script
+argument is also hashed. Only a digest of the environment enters the state.
+The original check and its logs must still match. A failed or missing check
+cannot draw on an older pass. Actions and repairs always execute when needed.
+Changing a common input invalidates every check in that stage. Changing an
+individual input allows independent passes to stand. Use
+`node evals/verify-workflow-execution.mjs --filter reuse-` for this area
+during editing. An empty match fails and a filtered run never replaces the
+complete test report.
 
 Timeouts/cancellation terminate the active child tree. An abandoned lock or
 interrupted child blocks resume until its process/state has been inspected; do
